@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Valemix / Valemassa — Portfólio de POCs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  /* Valemassa forest-green + near-black brand mapped onto shared variable names */
+  --navy-950:#06200f; --navy-900:#0a3318; --navy-800:#0e4a23; --navy-700:#11602e;
+  --navy-600:#157a3e; --blue-500:#1c9a4f; --blue-400:#46b377; --blue-300:#94d3ad;
+  --green:#41cc78; --green-600:#1c9a4f; --green-200:#cdebd5;
+  --warn:#f5a524; --danger:#ef4d57; --ok:#1fae6a;
+  --bg:#eef3ef; --card:#ffffff; --ink:#14241a; --muted:#5d7468; --line:#e3ece6;
+  --ring:rgba(65,204,120,.45);
+  --shadow:0 10px 30px -12px rgba(6,32,15,.30);
+  --shadow-sm:0 4px 14px -8px rgba(6,32,15,.26);
+  --brand:#0f7a3e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 100% -5%,rgba(65,204,120,.12),transparent 60%),
+    radial-gradient(800px 600px at -10% 110%,rgba(21,122,62,.14),transparent 55%),
+    var(--bg);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+h1,h2,h3,h4,.val,.brand b{font-family:'Manrope','Inter',sans-serif}
+
+/* Sidebar */
+.side{width:288px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(170deg,var(--navy-950),var(--navy-800) 55%,var(--navy-700));
+  color:#cfe5d7;border-right:1px solid rgba(255,255,255,.06);}
+.side::-webkit-scrollbar{width:7px}.side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}
+.brand{padding:22px 18px 10px}
+.logo{display:block;background:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.logo svg{width:100%;height:auto;display:block}
+.brandsub{padding:10px 22px 14px;color:#9ec3ad;font-size:11px;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.10)}
+.navgroup{padding:8px 16px 2px}
+.navgroup h4{margin:14px 0 8px;padding:0 10px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7da992;font-weight:700}
+.nav a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:11px;font-size:13.5px;
+  color:#bedccd;cursor:pointer;transition:.18s ease;position:relative;font-weight:500;}
+.nav a .ico{width:22px;text-align:center;font-size:15px}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff;transform:translateX(2px)}
+.nav a.active{background:linear-gradient(90deg,rgba(65,204,120,.26),rgba(65,204,120,.06));
+  color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(65,204,120,.34);}
+.nav a.active::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--green)}
+.side .foot{padding:18px 22px 26px;color:#7da992;font-size:11px;line-height:1.5}
+
+/* Main */
+.main{flex:1;min-width:0}
+.topbar{backdrop-filter:saturate(160%) blur(10px);background:rgba(255,255,255,.8);border-bottom:1px solid var(--line);
+  padding:15px 34px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;}
+.topbar .crumb{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.topbar h2{margin:3px 0 0;font-size:20px;letter-spacing:-.3px}
+.pill{font-size:11px;padding:6px 13px;border-radius:999px;font-weight:700}
+.tag-poc{background:linear-gradient(135deg,rgba(65,204,120,.2),rgba(65,204,120,.08));color:#157a3e;box-shadow:inset 0 0 0 1px rgba(65,204,120,.35)}
+.content{padding:30px 34px 70px;max-width:1220px;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lead{color:var(--muted);font-size:14.5px;max-width:840px;line-height:1.6;margin:0 0 24px}
+.lead b{color:var(--navy-700)}
+.dashtag{display:inline-block;font-size:11px;font-weight:700;color:#157a3e;background:rgba(65,204,120,.16);padding:4px 11px;border-radius:999px;margin-bottom:10px;letter-spacing:.04em}
+
+/* grid / cards */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:14.5px;letter-spacing:-.2px}
+.card .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+.kpi{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-sm);transition:.2s;}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:500}
+.kpi .val{font-size:28px;font-weight:800;letter-spacing:-1px;margin-top:4px;background:linear-gradient(120deg,var(--navy-800),var(--blue-500));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kpi .delta{font-size:12px;font-weight:700;margin-top:5px}
+.up{color:var(--ok)}.down{color:var(--danger)}.flat{color:var(--muted)}
+.bar-top{height:4px;border-radius:6px;margin:-20px -20px 16px;background:linear-gradient(90deg,var(--green),var(--blue-400))}
+canvas{max-width:100%}
+.chartbox{height:262px;position:relative}.chartbox.sm{height:202px}.chartbox.lg{height:300px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+tbody tr{transition:.15s}tbody tr:hover{background:#f4f9f5}
+.badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;display:inline-block}
+.b-ok{background:#e3f6ea;color:#0f7a40}.b-warn{background:#fdf0db;color:#b9770a}.b-bad{background:#fdeaec;color:#cf2436}.b-info{background:#e6f3eb;color:#127a44}
+
+/* innovative components */
+.gauge{position:relative;width:180px;height:180px;margin:0 auto}
+.gauge .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .lbl b{font-family:'Manrope';font-size:32px;line-height:1;background:linear-gradient(120deg,var(--green-600),var(--blue-500));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gauge .lbl span{font-size:11px;color:var(--muted);margin-top:4px}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:780px){.rings{grid-template-columns:repeat(2,1fr)}}
+.ring{text-align:center}
+.ring .circ{width:118px;height:118px;border-radius:50%;margin:0 auto;display:grid;place-items:center;position:relative}
+.ring .circ::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card)}
+.ring .circ b{position:relative;font-family:'Manrope';font-size:22px}
+.ring .nm{font-size:12px;color:var(--muted);margin-top:10px;font-weight:600}
+.ring .dl{font-size:11px;font-weight:700;margin-top:2px}
+.heat{display:grid;gap:6px;font-size:12px}
+.heat .hrow{display:grid;grid-template-columns:150px repeat(5,1fr);gap:6px;align-items:center}
+.heat .hh{font-size:10px;color:var(--muted);font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.02em}
+.heat .hl{font-size:12px;font-weight:600;color:var(--navy-700)}
+.cell{height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;transition:transform .15s}
+.cell:hover{transform:scale(1.08);box-shadow:var(--shadow)}
+.c0{background:#e3ece6;color:var(--muted)}
+.c1{background:#1fae6a}.c2{background:#46b377}.c3{background:#f5a524}.c4{background:#ef4d57}
+.heatleg{display:flex;gap:14px;margin-top:14px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:980px){.kanban{grid-template-columns:1fr 1fr}}
+.kcol{background:#f2f8f4;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:240px}
+.kcol .kh{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:10px;color:var(--navy-700)}
+.kcol .kh .cnt{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:11px}
+.kdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:9px;box-shadow:var(--shadow-sm);border-left:3px solid var(--blue-400)}
+.kcard.cr{border-left-color:var(--danger)}.kcard.wn{border-left-color:var(--warn)}.kcard.ok{border-left-color:var(--ok)}
+.kcard .kt{font-size:12px;font-weight:700}
+.kcard .km{font-size:10.5px;color:var(--muted);margin-top:3px}
+.kcard .kf{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--muted)}
+.av{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--blue-500),var(--navy-600));color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 0}
+.fstage{color:#fff;border-radius:10px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s}
+.fstage:hover{transform:scale(1.02)}
+.fstage small{font-weight:500;opacity:.9;font-size:11px}
+.fstage b{font-family:'Manrope';font-size:16px}
+.dealcard{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dealcard .di{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,rgba(21,122,62,.16),rgba(65,204,120,.22));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.dealcard .dn{font-size:13px;font-weight:600}.dealcard .ds{font-size:11px;color:var(--muted)}
+.dealcard .dv{margin-left:auto;font-family:'Manrope';font-weight:700;color:var(--navy-700);font-size:14px}
+.twin{position:relative;background:linear-gradient(160deg,#06200f,#11602e);border-radius:16px;height:330px;overflow:hidden}
+.twin .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px}
+.hot{position:absolute;transform:translate(-50%,-50%);cursor:pointer}
+.hot .pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.hot .pin.cr{background:var(--danger);animation:pulse 1.6s infinite}
+.hot .pin.wn{background:var(--warn)}.hot .pin.ok{background:var(--ok)}.hot .pin.hq{background:var(--green)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,77,87,.6)}70%{box-shadow:0 0 0 14px rgba(239,77,87,0)}100%{box-shadow:0 0 0 0 rgba(239,77,87,0)}}
+.hot .tip{position:absolute;left:24px;top:-8px;background:rgba(255,255,255,.96);border-radius:8px;padding:5px 9px;font-size:10.5px;white-space:nowrap;color:var(--navy-800);font-weight:600;box-shadow:var(--shadow)}
+.twin .lbl-eq{position:absolute;color:#bfe2cd;font-size:10px;font-weight:600}
+.twinleg{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.spark{display:flex;align-items:flex-end;gap:3px;height:36px}
+.spark i{flex:1;background:linear-gradient(180deg,var(--blue-400),var(--blue-300));border-radius:3px 3px 0 0;min-height:3px}
+.scoretab td{vertical-align:middle}
+.trend-up{color:var(--ok);font-weight:700}.trend-dn{color:var(--danger);font-weight:700}
+
+/* app showcases */
+.applay{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.applay{grid-template-columns:1fr}}
+.maplbl{font-size:10px;fill:#bfe2cd;font-weight:600}
+.fmap{position:relative;height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#06200f,#11602e)}
+.syncrow{display:flex;gap:10px;flex-wrap:wrap}
+.syncpill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:600;box-shadow:var(--shadow-sm)}
+.syncpill .d{width:9px;height:9px;border-radius:50%}
+.statrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.statrow b{font-family:'Manrope';font-size:18px}
+.statrow .sd{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px}
+.tline{position:relative;margin:30px 14px 10px;height:60px}
+.tline .base{height:4px;background:var(--line);border-radius:4px;position:absolute;left:0;right:0;top:7px}
+.tline .fillb{height:4px;border-radius:4px;position:absolute;left:0;top:7px;background:linear-gradient(90deg,var(--danger),var(--warn),var(--ok))}
+.tnode{position:absolute;top:-1px;transform:translateX(-50%);text-align:center;width:88px}
+.tnode .pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;margin:0 auto;box-shadow:var(--shadow-sm)}
+.tnode .dd{font-size:11px;font-weight:700;margin-top:6px}
+.tnode .cap{font-size:9.5px;color:var(--muted);margin-top:1px;font-weight:600;line-height:1.15}
+.stepper{display:flex;align-items:flex-start;margin:10px 0 4px}
+.snode{flex:1;text-align:center;position:relative}
+.snode .cir{width:34px;height:34px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;position:relative;z-index:2}
+.snode .cir.done{background:var(--ok)}.snode .cir.act{background:var(--blue-500);box-shadow:0 0 0 5px rgba(28,154,79,.18)}.snode .cir.pend{background:#c2d3c9}
+.snode .stx{font-size:10.5px;margin-top:8px;color:var(--navy-700);font-weight:700;line-height:1.2}
+.snode .ssub{font-size:10px;color:var(--muted);margin-top:1px}
+.snode::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:var(--line);z-index:1}
+.snode:first-child::before{display:none}
+.snode.fdone::before{background:var(--ok)}
+.xpwrap{display:flex;align-items:center;gap:12px}
+.lvl{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--blue-500),var(--navy-600));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.lvl b{font-family:'Manrope';font-size:17px;line-height:1}.lvl span{font-size:8px;letter-spacing:.08em}
+.xpbar{height:12px;border-radius:999px;background:#e3ece6;overflow:hidden;margin:7px 0 4px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue-400))}
+.streak{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.streak i{width:21px;height:21px;border-radius:5px;background:#e3ece6}
+.streak i.on{background:linear-gradient(135deg,var(--green),var(--green-600))}
+.streak i.today{outline:2px solid var(--blue-400);outline-offset:1px}
+.badgewall{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.bdg{text-align:center;background:#f2f8f4;border:1px solid var(--line);border-radius:12px;padding:11px 6px}
+.bdg .ic{font-size:22px}.bdg .bn{font-size:9.5px;color:var(--muted);margin-top:5px;font-weight:600;line-height:1.15}
+.bdg.lock{opacity:.4;filter:grayscale(1)}
+.leader .lr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.leader .rk{width:23px;height:23px;border-radius:50%;background:var(--navy-700);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.leader .rk.g{background:linear-gradient(135deg,#f5a524,#e08600)}
+.leader .lr.me{font-weight:700;color:var(--navy-700)}
+.leader .lr .pts{margin-left:auto;font-weight:700;color:var(--muted)}
+.detview{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);padding:14px}
+.docline{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:9px;font-size:12px;margin-bottom:7px;background:#f4f9f5;border:1px solid var(--line)}
+.docline.flag{background:#fdeaec;border-color:#f6c2c8}
+.docline.warnf{background:#fdf6e8;border-color:#f3e0b6}
+.docline .dc{font-weight:600}
+.confrow{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.confrow .cn{font-size:12px;width:160px;font-weight:600}
+.confbar{flex:1;height:9px;border-radius:9px;background:#e3ece6;overflow:hidden}
+.confbar i{display:block;height:100%;border-radius:9px}
+.confrow .cv{font-size:11px;font-weight:700;width:46px;text-align:right}
+.pipe{display:flex;align-items:center;flex-wrap:wrap}
+.pstep{flex:1;text-align:center;background:#f2f8f4;border:1px solid var(--line);border-radius:11px;padding:10px 6px;min-width:84px}
+.pstep .pi{font-size:17px}.pstep .pn{font-size:10px;font-weight:700;margin-top:3px;color:var(--navy-700)}
+.parr{color:var(--green-600);font-weight:800;padding:0 6px}
+
+/* phone mockups */
+.phones{display:flex;flex-wrap:wrap;gap:28px}
+.phone{width:300px;flex-shrink:0;border-radius:40px;padding:11px;background:linear-gradient(160deg,#06200f,#0e4a23);
+  box-shadow:0 30px 60px -22px rgba(4,24,12,.6),inset 0 0 0 1px rgba(255,255,255,.06);position:relative;}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#04160b;border-radius:0 0 14px 14px;z-index:5}
+.phone .screen{background:#eef4f0;border-radius:30px;overflow:hidden;height:600px;display:flex;flex-direction:column}
+.ph-status{height:30px;background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;font-size:10px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.ph-head{background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;padding:8px 18px 16px;position:relative}
+.ph-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:#eef4f0;border-radius:16px 16px 0 0}
+.ph-head .t{font-size:15px;font-weight:700;font-family:'Manrope'}
+.ph-head .s{font-size:11px;color:var(--green-200);margin-top:2px}
+.ph-body{flex:1;overflow-y:auto;padding:14px 14px 18px;background:#eef4f0}
+.ph-body::-webkit-scrollbar{width:0}
+.ph-nav{height:58px;background:#fff;border-top:1px solid var(--line);display:flex;box-shadow:0 -4px 14px -8px rgba(6,32,15,.18)}
+.ph-nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:var(--muted);gap:3px;font-weight:600}
+.ph-nav div.on{color:var(--navy-600)}
+.ph-nav .d{font-size:17px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:11px;box-shadow:var(--shadow-sm)}
+.mini .mt{font-size:13px;font-weight:600}
+.mini .ms{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.box{width:19px;height:19px;border-radius:6px;border:2px solid var(--blue-300);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.box.c{background:var(--ok);border-color:var(--ok)}.box.x{background:var(--danger);border-color:var(--danger)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--navy-600),var(--blue-500));color:#fff;border-radius:11px;padding:10px 15px;font-size:12.5px;font-weight:700;text-align:center;box-shadow:0 8px 18px -10px rgba(28,154,79,.7)}
+.btn.full{display:block}
+.btn.acc{background:linear-gradient(135deg,var(--green),var(--green-600));color:#06200f;box-shadow:0 8px 18px -10px rgba(65,204,120,.8)}
+.progress{height:9px;border-radius:9px;background:#e3ece6;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue-400));border-radius:9px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55}
+.callout{background:linear-gradient(135deg,rgba(21,122,62,.08),rgba(65,204,120,.12));border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 15px;font-size:13px;color:var(--navy-700);margin:6px 0 18px;line-height:1.5}
+.feat{display:flex;gap:11px;align-items:flex-start;font-size:13px;margin-bottom:11px;line-height:1.5}
+.feat .fi{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,rgba(21,122,62,.14),rgba(65,204,120,.22));color:var(--navy-700);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+
+/* power platform flow */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.step{background:linear-gradient(180deg,#fff,#f5faf6);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:148px;flex:1;text-align:center;box-shadow:var(--shadow-sm);transition:.2s}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.step .si{font-size:22px}.step .sn{font-weight:700;font-size:13px;margin-top:5px;font-family:'Manrope'}.step .sd{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--green-600);font-size:20px;padding:0 8px;font-weight:800}
+@media(max-width:900px){.arrow{transform:rotate(90deg);padding:8px 0}}
+.archlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.disc{font-size:11px;color:var(--muted);font-style:italic;margin-top:18px}
+.stack>*+*{margin-top:18px}
+.hero{border-radius:20px;padding:26px 28px;margin-bottom:24px;color:#e9f4ed;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy-900),var(--navy-700));box-shadow:var(--shadow);}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(65,204,120,.42),transparent 65%)}
+.hero h1{color:#fff;margin:0 0 8px;font-size:24px;letter-spacing:-.4px}
+.hero p{margin:0;max-width:800px;color:#bfd9c9;font-size:14px;line-height:1.6}
+.hero .chips{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.hero .chips span{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">
+      <svg viewBox="0 0 252 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 6 H36 a16 16 0 0 1 0 32 H24 V58 H14 Z" fill="#0f7a3e"/>
+        <path d="M24 14 H35 a8 8 0 0 1 0 16 H24 Z" fill="#ffffff"/>
+        <path d="M14 58 L14 46 L6 60 Z" fill="#0f7a3e"/>
+        <text x="64" y="34" font-family="Manrope,Arial" font-weight="800" font-size="22" fill="#16201a">Valemassa</text>
+        <text x="65" y="50" font-family="Inter,Arial" font-weight="600" font-size="11" fill="#157a3e" letter-spacing="1">Grupo Pedreira Um Valemix · 1996</text>
+      </svg>
+    </div></div>
+    <div class="brandsub">Portfólio de Provas de Conceito · BI &amp; Automação para o grupo (mineração + materiais de construção)</div>
+    <div class="navgroup"><h4>Aplicativos</h4><div class="nav" id="nav-app"></div></div>
+    <div class="navgroup"><h4>Dashboards (Power BI)</h4><div class="nav" id="nav-dash"></div></div>
+    <div class="navgroup"><h4>Power Platform</h4><div class="nav" id="nav-pp"></div></div>
+    <div class="foot">Power Tech · Power BI &amp; Power Platform · Microsoft 365<br>Dados ilustrativos para demonstração.</div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><div class="crumb" id="crumb">Início</div><h2 id="title">Portfólio de POCs — Grupo Valemix / Valemassa</h2></div>
+      <div><span class="pill tag-poc" id="pocflag">15 provas de conceito</span></div>
+    </div>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+
+<script>
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const val=['#0a3318','#0e4a23','#157a3e','#1c9a4f','#46b377','#94d3ad','#38c46e','#cdebd5'];
+const charts=[];
+function destroyCharts(){while(charts.length){try{charts.pop().destroy()}catch(e){}}}
+function C(id,cfg){const el=document.getElementById(id);if(!el)return;const c=new Chart(el,cfg);charts.push(c);return c;}
+Chart.defaults.font.family="'Inter',system-ui,sans-serif";
+Chart.defaults.color="#5d7468";
+Chart.defaults.plugins.legend.labels.boxWidth=12;
+Chart.defaults.plugins.legend.labels.usePointStyle=true;
+Chart.defaults.plugins.legend.labels.font={size:11};
+
+const APPS=[
+ {id:'app1',ico:'📍',name:'Cockpit da Diretoria',crumb:'Aplicativos / Cockpit da Diretoria'},
+ {id:'app2',ico:'🏗️',name:'Portal da Obra',crumb:'Aplicativos / Portal da Obra (cliente)'},
+ {id:'app3',ico:'✅',name:'Programação de Concretagem',crumb:'Aplicativos / Aprovações & Programação de Concretagem'},
+ {id:'app4',ico:'🎓',name:'Valemix Academy',crumb:'Aplicativos / Valemix Academy'},
+ {id:'app5',ico:'🤖',name:'Qualidade com IA',crumb:'Aplicativos / Controle de Qualidade com IA'}];
+const DASH=[
+ {id:'dash1',ico:'🔥',name:'Produção & Rendimento',crumb:'Dashboards / Produção & Rendimento'},
+ {id:'dash2',ico:'🚚',name:'Logística & Entregas',crumb:'Dashboards / Logística, Entregas & Bombeamento'},
+ {id:'dash3',ico:'🗓️',name:'Programação do Dia',crumb:'Dashboards / Programação de Concretagem'},
+ {id:'dash4',ico:'💰',name:'Custo & Margem',crumb:'Dashboards / Custo & Margem por Produto'},
+ {id:'dash5',ico:'📈',name:'Executivo Consolidado',crumb:'Dashboards / Executivo Consolidado'}];
+const PP=[
+ {id:'pp1',ico:'📱',name:'Power Apps — Pedidos',crumb:'Power Platform / Power Apps'},
+ {id:'pp2',ico:'⚡',name:'Fechamento Consolidado',crumb:'Power Platform / Power Automate (Fechamento)'},
+ {id:'pp3',ico:'🔔',name:'Alertas de Produção',crumb:'Power Platform / Power Automate (Produção/Estoque)'},
+ {id:'pp4',ico:'🛻',name:'Entregas & Bombeamento',crumb:'Power Platform / Power Automate (Entregas)'},
+ {id:'pp5',ico:'💬',name:'Copiloto Operacional',crumb:'Power Platform / Copilot Studio'}];
+
+function buildNav(){
+  const m=(list,el)=>{document.getElementById(el).innerHTML=list.map(i=>`<a data-id="${i.id}"><span class="ico">${i.ico}</span>${i.name}</a>`).join('')};
+  m(APPS,'nav-app');m(DASH,'nav-dash');m(PP,'nav-pp');
+  document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.id));
+}
+function setActive(id){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.id===id));}
+function meta(id){return [...APPS,...DASH,...PP].find(x=>x.id===id);}
+function kpi(lab,val,delta,cls){return `<div class="kpi"><div class="bar-top"></div><div class="lab">${lab}</div><div class="val">${val}</div><div class="delta ${cls}">${delta}</div></div>`;}
+function phone(title,sub,body,nav){
+  return `<div class="phone"><div class="screen">
+    <div class="ph-status"><span>09:41</span><span>📶 🔋 100%</span></div>
+    <div class="ph-head"><div class="t">${title}</div><div class="s">${sub}</div></div>
+    <div class="ph-body">${body}</div><div class="ph-nav">${nav}</div></div></div>`;
+}
+
+/* ================= APPS ================= */
+function app1(){
+ return `<span class="dashtag">EXPERIÊNCIA · Cockpit da diretoria + mapa Minas Gerais</span>
+ <p class="lead">App da diretoria com os indicadores do grupo no bolso e alertas, e um <b>mapa de Minas Gerais</b> com as unidades (matriz em Timóteo, pedreiras e usinas de concreto) e o desempenho de produção por região. Decisão sobre mineração e materiais de construção em tempo real.</p>
+ <div class="applay">
+  ${phone('Cockpit Valemix','Bom dia 👋 · visão do grupo',
+    `<div class="callout" style="margin:0 0 11px">⚠️ Usina de <b>Ouro Branco</b> abaixo da meta de concreto hoje (−14%)</div>
+     <div class="grid g2" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px">
+       <div class="kpi" style="padding:12px"><div class="lab">Concreto (mês)</div><div class="val" style="font-size:19px">18.400 m³</div></div>
+       <div class="kpi" style="padding:12px"><div class="lab">Brita (mês)</div><div class="val" style="font-size:19px">142 mil t</div></div>
+     </div>
+     <div class="mini"><div class="row"><div class="mt">Conformidade fck</div><span class="badge b-ok">98,6%</span></div><div class="ms">ensaios de 28 dias</div></div>
+     <div class="mini"><div class="row"><div class="mt">Frota em rota</div><span class="badge b-info">22 betoneiras</span></div><div class="ms">3 em bombeamento</div></div>`,
+    `<div class="on"><span class="d">📊</span>Cockpit</div><div><span class="d">🗺️</span>Unidades</div><div><span class="d">🔔</span>Alertas</div><div><span class="d">👤</span>Perfil</div>`)}
+  <div class="stack">
+    <div class="card"><h3>Mapa das unidades · Minas Gerais</h3><div class="sub">produção por unidade — passe o mouse</div>
+      <div class="fmap">
+        <svg viewBox="0 0 480 330" width="100%" height="100%" preserveAspectRatio="none" style="position:absolute;inset:0">
+          <path d="M70 70 Q180 40 280 60 Q380 75 410 150 Q420 220 340 260 Q240 300 150 270 Q80 250 70 180 Q60 120 70 70 Z" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+          <circle cx="300" cy="170" r="11" fill="#41cc78" stroke="#fff" stroke-width="3"/><text x="300" y="152" class="maplbl" text-anchor="middle">Matriz · Timóteo</text>
+          <circle cx="200" cy="220" r="10" fill="#1fae6a" stroke="#fff" stroke-width="3"/><text x="200" y="244" class="maplbl" text-anchor="middle">Ouro Branco · usina+argamassa</text>
+          <circle cx="240" cy="130" r="9" fill="#1fae6a" stroke="#fff" stroke-width="3"/><text x="240" y="114" class="maplbl" text-anchor="middle">Catas Altas</text>
+          <circle cx="270" cy="200" r="9" fill="#f5a524" stroke="#fff" stroke-width="3"/><text x="270" y="222" class="maplbl" text-anchor="middle">Santa Bárbara</text>
+          <circle cx="320" cy="120" r="8" fill="#46b377" stroke="#fff" stroke-width="3"/><text x="320" y="104" class="maplbl" text-anchor="middle">João Monlevade</text>
+          <circle cx="360" cy="210" r="8" fill="#46b377" stroke="#fff" stroke-width="3"/><text x="360" y="232" class="maplbl" text-anchor="middle">Gov. Valadares</text>
+        </svg>
+      </div>
+      <div class="twinleg"><span><span class="sw c1"></span>Acima da meta</span><span><span class="sw c2"></span>Na meta</span><span><span class="sw c3"></span>Atenção</span></div>
+    </div>
+    <div class="card"><h3>Atualização & alertas</h3><div class="sub">dados conectados ao ERP, usina de concreto e balança</div>
+      <div class="syncrow">
+        <div class="syncpill"><span class="d" style="background:var(--ok)"></span>Dados atualizados 06:00</div>
+        <div class="syncpill"><span class="d" style="background:var(--danger)"></span>1 alerta de produção</div>
+        <div class="syncpill"><span class="d" style="background:var(--blue-400)"></span>Push no Teams ativo</div>
+      </div>
+    </div>
+  </div>
+ </div>
+ <div class="grid g3" style="margin-top:18px">
+   <div class="card"><div class="feat"><div class="fi">⛏️</div><div><b>Da pedreira à obra</b><br><span class="note">Minério, brita, concreto, argamassa e bombeamento numa visão só.</span></div></div></div>
+   <div class="card"><div class="feat"><div class="fi">⏱️</div><div><b>Tempo real</b><br><span class="note">Produção, frota e qualidade sem esperar o fechamento.</span></div></div></div>
+   <div class="card"><div class="feat"><div class="fi">🔗</div><div><b>Microsoft 365</b><br><span class="note">Alertas no Teams; nada de planilha solta.</span></div></div></div>
+ </div>`;
+}
+function app2(){
+ setTimeout(()=>{C('a2g',{type:'doughnut',data:{datasets:[{data:[68,32],backgroundColor:['#41cc78','#e3ece6'],borderWidth:0,circumference:270,rotation:225}]},options:{cutout:'74%',plugins:{legend:{display:false},tooltip:{enabled:false}}}});},40);
+ return `<span class="dashtag">EXPERIÊNCIA · Portal da obra (cliente)</span>
+ <p class="lead">Área do cliente/construtora (em Power Pages): pedidos de concreto, brita e argamassa, <b>programação de concretagem</b>, rastreio da betoneira, bombeamento e notas. Ao lado, um <b>cockpit</b> do volume contratado e a <b>linha do tempo das entregas do dia</b>.</p>
+ <div class="applay">
+  ${phone('Obra Residencial Aurora','Construtora Horizonte · contrato #3120',
+    `<div class="grid g2" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+       <div class="kpi" style="padding:12px"><div class="lab">Contratado</div><div class="val" style="font-size:19px">240 m³</div></div>
+       <div class="kpi" style="padding:12px"><div class="lab">Entregue</div><div class="val" style="font-size:19px;-webkit-text-fill-color:initial;background:none;color:var(--ok)">163 m³</div></div>
+     </div>
+     <div class="mini"><div class="row"><div class="mt">Concretagem hoje · laje 4</div><span class="badge b-info">14:00</span></div><div class="ms">FCK 30 · slump 100±20 · 24 m³ · com bomba</div></div>
+     <div class="mini"><div class="row"><div class="mt">Betoneira BT-07</div><span class="badge b-warn">Em rota</span></div><div class="ms">chega em ~18 min</div></div>
+     <div class="btn acc full">📅 Agendar próxima concretagem</div>`,
+    `<div class="on"><span class="d">🏗️</span>Obra</div><div><span class="d">🚚</span>Entregas</div><div><span class="d">📄</span>Notas</div><div><span class="d">➕</span>Pedido</div>`)}
+  <div class="stack">
+    <div class="card"><h3>Cockpit da obra</h3><div class="sub">Residencial Aurora · contrato #3120</div>
+      <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+        <div class="gauge"><canvas id="a2g"></canvas><div class="lbl"><b>68%</b><span>do volume</span></div></div>
+        <div style="flex:1;min-width:180px">
+          <div class="statrow"><span><span class="sd" style="background:var(--blue-400)"></span>Volume contratado</span><b>240 m³</b></div>
+          <div class="statrow"><span><span class="sd" style="background:var(--ok)"></span>Entregue</span><b style="color:var(--ok)">163 m³</b></div>
+          <div class="statrow"><span><span class="sd" style="background:var(--warn)"></span>Programado p/ hoje</span><b>24 m³</b></div>
+          <div class="statrow" style="border:none"><span><span class="sd" style="background:var(--navy-600)"></span>Produtos</span><b>Concreto · Brita · Bomba</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><h3>Entregas do dia · rastreio</h3><div class="sub">betoneiras programadas para a obra</div>
+      <div class="tline"><div class="base"></div><div class="fillb" style="width:58%"></div>
+        <div class="tnode" style="left:8%"><div class="pin" style="background:var(--ok)"></div><div class="dd">08:00</div><div class="cap">BT-02<br>entregue</div></div>
+        <div class="tnode" style="left:34%"><div class="pin" style="background:var(--ok)"></div><div class="dd">10:30</div><div class="cap">BT-05<br>entregue</div></div>
+        <div class="tnode" style="left:60%"><div class="pin" style="background:var(--warn)"></div><div class="dd">14:00</div><div class="cap">BT-07<br>em rota</div></div>
+        <div class="tnode" style="left:86%"><div class="pin" style="background:var(--blue-400)"></div><div class="dd">16:00</div><div class="cap">BT-09<br>programada</div></div>
+      </div>
+    </div>
+  </div>
+ </div>
+ <div class="callout" style="margin-top:18px">💡 Transparência para a obra reduz ligações ao SAC, evita betoneira parada e melhora o relacionamento com a construtora.</div>`;
+}
+function app3(){
+ return `<span class="dashtag">EXPERIÊNCIA · Aprovações & jornada da concretagem</span>
+ <p class="lead">Fluxos de aprovação no celular — pedidos especiais, descontos e liberação de crédito — e a <b>jornada da concretagem</b> em etapas (do pedido ao bombeamento). Tira a fila de aprovação do WhatsApp e dá visão do que segura a entrega do concreto.</p>
+ <div class="applay">
+  ${phone('Aprovações','3 itens aguardando você',
+    `<div class="mini"><div class="row"><div class="mt">Traço especial FCK 40 · Obra Aurora</div><span class="badge b-warn">120 m³</span></div><div class="ms">Aditivo + bomba lança · solicitado por vendedor R. Lima
+       <div class="row" style="margin-top:9px"><span class="btn acc" style="flex:1;margin-right:6px">Aprovar</span><span class="btn" style="flex:1;background:linear-gradient(135deg,#ef4d57,#cf2436)">Recusar</span></div></div></div>
+     <div class="mini"><div class="row"><div class="mt">Liberar crédito · nova construtora</div><span class="badge b-info">Limite R$ 80 mil</span></div><div class="ms">Análise OK</div></div>
+     <div class="mini"><div class="row"><div class="mt">Desconto brita · pedido 50t</div><span class="badge b-warn">8%</span></div><div class="ms">Construtora Horizonte</div></div>`,
+    `<div class="on"><span class="d">✅</span>Aprovar</div><div><span class="d">📋</span>Pedidos</div><div><span class="d">🧪</span>Traços</div><div><span class="d">👤</span>Perfil</div>`)}
+  <div class="stack">
+    <div class="card"><h3>Jornada da concretagem · pedido #3120-7</h3><div class="sub">do pedido ao bombeamento na laje</div>
+      <div class="stepper">
+        <div class="snode fdone"><div class="cir done">✓</div><div class="stx">Pedido</div><div class="ssub">confirmado</div></div>
+        <div class="snode fdone"><div class="cir done">✓</div><div class="stx">Traço/Dosagem</div><div class="ssub">FCK 30</div></div>
+        <div class="snode"><div class="cir act">3</div><div class="stx">Carregamento</div><div class="ssub">betoneira</div></div>
+        <div class="snode"><div class="cir pend">4</div><div class="stx">Transporte</div><div class="ssub">previsto</div></div>
+        <div class="snode"><div class="cir pend">5</div><div class="stx">Bombeamento</div><div class="ssub">previsto</div></div>
+      </div>
+      <div class="progress" style="margin-top:16px"><i style="width:50%"></i></div>
+      <div class="note" style="margin-top:8px">50% concluído · carregando na usina de Ouro Branco, janela de concretagem 14:00.</div>
+    </div>
+    <div class="card"><h3>Pedidos que aguardam ação</h3><div class="sub">o que segura a entrega</div>
+      <table><thead><tr><th>Pedido</th><th>Obra</th><th>Produto</th><th>Status</th></tr></thead><tbody>
+        <tr><td>#3120-7</td><td>Res. Aurora</td><td>Concreto FCK30</td><td><span class="badge b-info">Carregando</span></td></tr>
+        <tr><td>#3145</td><td>Galpão Vale</td><td>Concreto FCK40</td><td><span class="badge b-warn">Traço especial</span></td></tr>
+        <tr><td>#3150</td><td>Pavimento CE</td><td>Brita 1</td><td><span class="badge b-warn">Desconto</span></td></tr>
+        <tr><td>#3128</td><td>Cond. Bosque</td><td>Argamassa</td><td><span class="badge b-ok">Faturado</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+ </div>`;
+}
+function app4(){
+ const days=[1,1,1,1,1,0,1,1,1,1,1,1,1,2];
+ const streak=days.map(d=>`<i class="${d===1?'on':d===2?'on today':''}"></i>`).join('');
+ return `<span class="dashtag">EXPERIÊNCIA · Capacitação gamificada</span>
+ <p class="lead">Microlearning para operadores de usina, motoristas, laboratório e equipe comercial: trilhas de <b>traço e dosagem, operação de britador, NRs de mineração, qualidade e atendimento</b>, com mecânica de jogo (XP, sequência, conquistas e ranking). Padroniza o procedimento e acelera a integração.</p>
+ <div class="applay">
+  ${phone('Valemix Academy','Olá, Marcos 👋 · 4 trilhas ativas',
+    `<div class="mini"><div class="row"><div class="mt">Traço & Dosagem de Concreto</div><span class="ms">66%</span></div><div class="progress" style="margin-top:7px"><i style="width:66%"></i></div></div>
+     <div class="mini"><div class="row"><div class="mt">NR-22 · Segurança na Mineração</div><span class="ms">42%</span></div><div class="progress" style="margin-top:7px"><i style="width:42%"></i></div></div>
+     <div class="mini"><div class="row"><div class="mt">Ensaios de Resistência (fck)</div><span class="ms">100%</span></div><div class="progress" style="margin-top:7px"><i style="width:100%;background:var(--ok)"></i></div></div>
+     <div class="callout" style="margin-top:4px">🔥 Sequência de 12 dias de estudo</div>`,
+    `<div class="on"><span class="d">🎓</span>Trilhas</div><div><span class="d">▶️</span>Aulas</div><div><span class="d">🏅</span>Certif.</div><div><span class="d">👤</span>Perfil</div>`)}
+  <div class="stack">
+    <div class="card"><h3>Seu progresso</h3><div class="sub">nível, XP e sequência de estudo</div>
+      <div class="xpwrap"><div class="lvl"><b>6</b><span>NÍVEL</span></div>
+        <div style="flex:1"><div class="row" style="font-size:12px;font-weight:600"><span>1.920 XP</span><span class="note">faltam 580 p/ nível 7</span></div>
+          <div class="xpbar"><i style="width:77%"></i></div></div>
+      </div>
+      <div style="font-size:12px;font-weight:600;margin-top:14px">🔥 Sequência atual — 12 dias</div>
+      <div class="streak">${streak}</div>
+    </div>
+    <div class="grid g2" style="gap:18px">
+      <div class="card"><h3>Conquistas</h3><div class="sub">7 de 12 desbloqueadas</div>
+        <div class="badgewall">
+          <div class="bdg"><div class="ic">🥇</div><div class="bn">1ª trilha</div></div>
+          <div class="bdg"><div class="ic">🔥</div><div class="bn">Sequência 7d</div></div>
+          <div class="bdg"><div class="ic">🎯</div><div class="bn">100% quiz</div></div>
+          <div class="bdg"><div class="ic">🧪</div><div class="bn">Mestre do fck</div></div>
+          <div class="bdg"><div class="ic">⛑️</div><div class="bn">Segurança</div></div>
+          <div class="bdg"><div class="ic">🚛</div><div class="bn">Operação</div></div>
+          <div class="bdg lock"><div class="ic">💎</div><div class="bn">Nível 10</div></div>
+          <div class="bdg lock"><div class="ic">👑</div><div class="bn">Top 1</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>Ranking da equipe</h3><div class="sub">Operação · jun</div>
+        <div class="leader">
+          <div class="lr"><span class="rk g">1</span>Paulo R.<span class="pts">2.640 XP</span></div>
+          <div class="lr"><span class="rk">2</span>Ana C.<span class="pts">2.180 XP</span></div>
+          <div class="lr me"><span class="rk">3</span>Você (Marcos)<span class="pts">1.920 XP</span></div>
+          <div class="lr"><span class="rk">4</span>Diego F.<span class="pts">1.700 XP</span></div>
+          <div class="lr"><span class="rk">5</span>Letícia M.<span class="pts">1.510 XP</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>`;
+}
+function app5(){
+ return `<span class="dashtag">EXPERIÊNCIA · Controle de qualidade com IA</span>
+ <p class="lead">A IA lê os <b>relatórios de ensaio (resistência fck, slump, granulometria)</b> e sinaliza não-conformidades e tendências antes que virem problema na obra — apoiando o PBQP-H e a rastreabilidade do traço. O laboratório foca no que está fora da faixa.</p>
+ <div class="applay">
+  ${phone('Qualidade por IA','Lote concreto · usina Ouro Branco',
+    `<div class="mini"><div class="row"><div class="mt">Corpo de prova · CP-2208</div><span class="ms">FCK 30 · 28 dias</span></div><div class="ms">Obra Aurora · betoneira BT-07</div></div>
+     <div class="mini" style="border-left:3px solid var(--danger)"><div class="row"><div class="mt">🔴 Resistência abaixo do fck</div><span class="badge b-bad">92%</span></div><div class="ms">28,1 MPa (meta 30) · revisar traço</div></div>
+     <div class="mini" style="border-left:3px solid var(--warn)"><div class="row"><div class="mt">🟠 Slump fora da faixa</div><span class="badge b-warn">76%</span></div><div class="ms">135 mm (faixa 80–120)</div></div>
+     <div class="btn acc full">Encaminhar ao laboratório</div>`,
+    `<div class="on"><span class="d">🤖</span>Análise</div><div><span class="d">🗂️</span>Fila</div><div><span class="d">📈</span>Tendência</div><div><span class="d">👤</span>Perfil</div>`)}
+  <div class="stack">
+    <div class="card"><h3>Estúdio de qualidade</h3><div class="sub">Relatório de ensaio CP-2208 · IA Quali-Concreto v2</div>
+      <div class="detview">
+        <div class="docline flag"><span class="dc">🔴 Resistência fck 28d — 28,1 MPa (meta 30)</span><span>−6%</span></div>
+        <div class="docline warnf"><span class="dc">🟠 Slump — 135 mm (faixa 80–120)</span><span>fora</span></div>
+        <div class="docline"><span class="dc">🟢 Granulometria do agregado — conforme</span><span>OK</span></div>
+        <div class="docline"><span class="dc">🟢 Relação água/cimento — conforme</span><span>OK</span></div>
+        <div class="docline warnf"><span class="dc">🟠 Temperatura de lançamento — limite</span><span>32°C</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="confrow"><span class="cn">Risco de não-conformidade fck</span><div class="confbar"><i style="width:92%;background:#ef4d57"></i></div><span class="cv">92%</span></div>
+        <div class="confrow"><span class="cn">Slump fora da faixa</span><div class="confbar"><i style="width:76%;background:#f5a524"></i></div><span class="cv">76%</span></div>
+        <div class="confrow"><span class="cn">Tendência de queda (lote)</span><div class="confbar"><i style="width:64%;background:#f5a524"></i></div><span class="cv">64%</span></div>
+      </div>
+    </div>
+    <div class="card"><h3>Pipeline de processamento</h3><div class="sub">ensaios do dia · análise automática</div>
+      <div class="pipe">
+        <div class="pstep"><div class="pi">🧪</div><div class="pn">Ensaio</div></div><span class="parr">➜</span>
+        <div class="pstep"><div class="pi">📥</div><div class="pn">Registra</div></div><span class="parr">➜</span>
+        <div class="pstep"><div class="pi">🧠</div><div class="pn">IA avalia</div></div><span class="parr">➜</span>
+        <div class="pstep"><div class="pi">🏷️</div><div class="pn">Sinaliza</div></div><span class="parr">➜</span>
+        <div class="pstep"><div class="pi">🗂️</div><div class="pn">Lab</div></div>
+      </div>
+      <div class="callout" style="margin:14px 0 0">⚡ <b>96 lotes</b> conformes liberados · <b>7</b> sinalizados — o laboratório foca no que está fora da faixa e protege a obra e o PBQP-H.</div>
+    </div>
+  </div>
+ </div>
+ <div class="disc">* Itens sinalizados e percentuais são ilustrativos para a demonstração do conceito.</div>`;
+}
+
+/* ================= DASH 1 — PRODUÇÃO & RENDIMENTO ================= */
+function dash1(){
+ const unidades=['Timóteo (Matriz)','Ouro Branco','Catas Altas','Santa Bárbara','João Monlevade','Gov. Valadares'];
+ const produtos=['Brita','Areia','Concreto','Argamassa','Minério'];
+ const data=[ [1,1,2,0,1],[2,2,3,1,0],[1,2,0,0,1],[2,3,2,0,0],[1,1,2,0,2],[2,2,3,0,0] ];
+ const cls=['c0','c1','c2','c3','c4'];
+ let rows=`<div class="hrow"><div></div>${produtos.map(n=>`<div class="hh">${n}</div>`).join('')}</div>`;
+ unidades.forEach((p,i)=>{rows+=`<div class="hrow"><div class="hl">${p}</div>${data[i].map(v=>{const pct=['—','104','98','89','82'][v];return `<div class="cell ${cls[v]}">${pct}${v?'%':''}</div>`;}).join('')}</div>`;});
+ setTimeout(()=>{
+  C('d1g',{type:'doughnut',data:{datasets:[{data:[97,3],backgroundColor:['#41cc78','#e3ece6'],borderWidth:0,circumference:270,rotation:225}]},options:{cutout:'74%',plugins:{legend:{display:false},tooltip:{enabled:false}}}});
+  C('d1t',{type:'line',data:{labels:MES.slice(0,6),datasets:[
+    {label:'Concreto (mil m³)',data:[15.8,16.4,17.0,17.6,18.0,18.4],borderColor:'#157a3e',backgroundColor:'rgba(21,122,62,.14)',fill:true,tension:.4,borderWidth:3,pointRadius:0},
+    {label:'Meta',data:[16,16.5,17,17.5,18,19],borderColor:'#ef4d57',borderDash:[5,5],pointRadius:0}]},
+    options:{plugins:{legend:{position:'bottom'}},scales:{x:{grid:{display:false}}}}});
+ },40);
+ return `<span class="dashtag">VISUALIZAÇÃO · Heatmap de rendimento de produção</span>
+  <p class="lead">Produção das unidades <b>atualizada ao longo do mês</b>, com mapa de calor por unidade e produto (atingimento da meta), medidor global e tendência. Vê onde a produção está rendendo e onde agir — sem esperar o fechamento.</p>
+  <div class="grid" style="grid-template-columns:300px 1fr;gap:18px">
+    <div class="stack">
+      <div class="card" style="text-align:center"><h3>Atingimento da meta</h3><div class="sub">produção do mês (grupo)</div>
+        <div class="gauge"><canvas id="d1g"></canvas><div class="lbl"><b>97%</b><span>meta consolidada</span></div></div>
+      </div>
+      ${kpi('Concreto entregue','18.400 m³','▲ vs. 17,6 mil','up')}
+      ${kpi('Brita produzida','142 mil t','▲ 4%','up')}
+    </div>
+    <div class="card"><h3>Heatmap · unidade × produto</h3><div class="sub">atingimento da meta de produção (%)</div>
+      <div class="heat">${rows}</div>
+      <div class="heatleg"><span><span class="sw c1"></span>Acima (100%+)</span><span><span class="sw c2"></span>Na meta</span><span><span class="sw c3"></span>Abaixo</span><span><span class="sw c4"></span>Crítico</span><span><span class="sw c0"></span>Não produz</span></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+   <div class="card"><h3>Concreto vs. meta</h3><div class="sub">tendência (mil m³)</div><div class="chartbox sm"><canvas id="d1t"></canvas></div></div>
+   <div class="card"><h3>Unidade/produto em alerta</h3><div class="sub">foco de produção</div>
+     <table><thead><tr><th>Unidade</th><th>Produto</th><th>Meta</th><th>Real</th><th>Status</th></tr></thead><tbody>
+       <tr><td>Gov. Valadares</td><td>Minério</td><td>100%</td><td>82%</td><td><span class="badge b-bad">Crítico</span></td></tr>
+       <tr><td>Santa Bárbara</td><td>Brita</td><td>100%</td><td>98%</td><td><span class="badge b-warn">Atenção</span></td></tr>
+       <tr><td>Ouro Branco</td><td>Concreto</td><td>100%</td><td>89%</td><td><span class="badge b-warn">Atenção</span></td></tr>
+       <tr><td>Catas Altas</td><td>Areia</td><td>100%</td><td>98%</td><td><span class="badge b-warn">Atenção</span></td></tr>
+     </tbody></table>
+   </div>
+  </div>`;
+}
+
+/* ================= DASH 2 — LOGÍSTICA & ENTREGAS ================= */
+function dash2(){
+ const stages=[['Pedido de concreto',64,'#94d3ad'],['Dosado / Traço',58,'#46b377'],['Carregado (betoneira)',46,'#1c9a4f'],['Em rota',31,'#157a3e'],['Entregue / Bombeado',180,'#0e4a23']];
+ const max=180;
+ const fun=stages.map(s=>{const w=42+(s[1]/max)*58;return `<div class="fstage" style="width:${w}%;background:linear-gradient(135deg,${s[2]},${s[2]}cc)"><span><small>${s[0]}</small></span><b>${s[1]<100?s[1]+' m³':s[1]+' m³'}</b></div>`;}).join('');
+ setTimeout(()=>{
+  C('d2t',{type:'bar',data:{labels:['Carreg.','Saída','Trânsito','Descarga','Retorno'],datasets:[{label:'Tempo médio (min)',data:[12,8,34,28,30],backgroundColor:'#1c9a4f',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
+ },40);
+ return `<span class="dashtag">VISUALIZAÇÃO · Pipeline de entrega de concreto</span>
+  <p class="lead">A logística do concreto como um <b>funil</b> — do pedido ao bombeamento na obra — com o ciclo da betoneira e alertas de devolução. Dá previsibilidade de entrega, reduz betoneira parada e controla a janela de pega do concreto.</p>
+  <div class="grid g4" style="margin-bottom:18px">
+   ${kpi('Betoneiras em rota','22','3 em bombeamento','flat')}
+   ${kpi('Ciclo médio','1h52','▼ de 2h10','up')}
+   ${kpi('Entregas no prazo','91%','▲ 5 p.p.','up')}
+   ${kpi('Concreto devolvido','1,8%','meta &lt; 2%','up')}
+  </div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr;gap:18px">
+    <div class="card"><h3>Funil de entrega (m³ do dia)</h3><div class="sub">do pedido ao bombeamento</div>
+      <div class="funnel">${fun}</div>
+      <div class="note" style="margin-top:10px">Gargalo no <b>trânsito</b> (34 min médios) — priorizar usina mais próxima da obra.</div>
+    </div>
+    <div class="card"><h3>Ciclo da betoneira</h3><div class="sub">tempo médio por etapa · minutos</div><div class="chartbox"><canvas id="d2t"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Frota em destaque</h3><div class="sub">acompanhamento e risco de pega</div>
+    <table><thead><tr><th>Betoneira</th><th>Obra</th><th>Produto</th><th>Etapa</th><th>Janela</th><th>Status</th></tr></thead><tbody>
+      <tr><td>BT-07</td><td>Res. Aurora</td><td>FCK 30 · bomba</td><td>Em rota</td><td>18 min</td><td><span class="badge b-warn">Atenção pega</span></td></tr>
+      <tr><td>BT-09</td><td>Galpão Vale</td><td>FCK 40</td><td>Carregando</td><td>—</td><td><span class="badge b-info">No prazo</span></td></tr>
+      <tr><td>BT-03</td><td>Pavimento CE</td><td>FCK 25</td><td>Descarga</td><td>—</td><td><span class="badge b-ok">Na obra</span></td></tr>
+      <tr><td>BT-05</td><td>Cond. Bosque</td><td>FCK 30</td><td>Retorno</td><td>—</td><td><span class="badge b-ok">Concluído</span></td></tr>
+    </tbody></table>
+  </div>`;
+}
+
+/* ================= DASH 3 — PROGRAMAÇÃO DE CONCRETAGEM ================= */
+function dash3(){
+ const card=(c,t,m,who,foot)=>`<div class="kcard ${c}"><div class="kt">${t}</div><div class="km">${m}</div><div class="kf"><span>${foot}</span><span class="av">${who}</span></div></div>`;
+ return `<span class="dashtag">VISUALIZAÇÃO · Kanban da programação do dia</span>
+  <p class="lead">A programação de concretagem como um <b>quadro Kanban</b>: cada pedido/obra do dia percorre as colunas até a entrega. O programador enxerga o que está agendado, dosando, em rota e concluído — e equilibra a carga das usinas.</p>
+  <div class="grid g4" style="margin-bottom:18px">
+   ${kpi('Concretagens hoje','37','840 m³ programados','flat')}
+   ${kpi('Em rota agora','9','3 com bomba','flat')}
+   ${kpi('Usinas ativas','4','Timóteo · O.Branco +2','flat')}
+   ${kpi('Atraso de janela','2','priorizar','down')}
+  </div>
+  <div class="card"><h3>Programação de concretagem · hoje</h3><div class="sub">arraste-e-solte (conceito) · 37 pedidos</div>
+   <div class="kanban">
+     <div class="kcol"><div class="kh"><span><span class="kdot" style="background:#94d3ad"></span>Agendado</span><span class="cnt">14</span></div>
+       ${card('','Res. Aurora · laje 4','FCK30 · 24 m³ · 14:00','RL','c/ bomba')}
+       ${card('','Galpão Vale','FCK40 · 60 m³ · 15:30','CA','traço esp.')}
+     </div>
+     <div class="kcol"><div class="kh"><span><span class="kdot" style="background:#46b377"></span>Dosando</span><span class="cnt">6</span></div>
+       ${card('wn','Pavimento CE','FCK25 · 40 m³','ET','O.Branco')}
+     </div>
+     <div class="kcol"><div class="kh"><span><span class="kdot" style="background:#1c9a4f"></span>Em rota</span><span class="cnt">9</span></div>
+       ${card('wn','Res. Aurora','BT-07 · 18 min','RL','pega!')}
+       ${card('','Cond. Bosque','BT-12 · 25 min','ET','—')}
+     </div>
+     <div class="kcol"><div class="kh"><span><span class="kdot" style="background:#157a3e"></span>Concretando</span><span class="cnt">5</span></div>
+       ${card('','Edifício Sol','bombeando · 80%','CA','laje 8')}
+     </div>
+     <div class="kcol"><div class="kh"><span><span class="kdot" style="background:#0e4a23"></span>Concluído</span><span class="cnt">3</span></div>
+       ${card('ok','Cond. Bosque','30 m³ · OK','ET','✓')}
+     </div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Janelas em risco</h3><div class="sub">pega do concreto / atraso</div>
+    <table><thead><tr><th>Obra</th><th>Produto</th><th>Janela</th><th>Causa</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Res. Aurora</td><td>FCK 30 · bomba</td><td>14:00</td><td>Trânsito 34 min</td><td><span class="badge b-bad">Risco pega</span></td></tr>
+      <tr><td>Galpão Vale</td><td>FCK 40</td><td>15:30</td><td>Traço especial</td><td><span class="badge b-warn">Atenção</span></td></tr>
+    </tbody></table>
+  </div>`;
+}
+
+/* ================= DASH 4 — CUSTO & MARGEM ================= */
+function dash4(){
+ setTimeout(()=>{
+  C('d4w',{type:'bar',data:{labels:['Receita','Cimento','Agregado','Energia','Frete','Margem'],datasets:[{
+    data:[[0,100],[78,100],[64,78],[55,64],[46,55],[0,46]],
+    backgroundColor:['#157a3e','#ef4d57','#f5a524','#f5a524','#f5a524','#1fae6a'],borderRadius:4}]},
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'índice '+c.raw[0]+'→'+c.raw[1]}}},scales:{x:{grid:{display:false}},y:{title:{display:true,text:'índice (receita=100)'}}}}});
+  C('d4mix',{type:'polarArea',data:{labels:['Concreto','Brita/Areia','Minério','Argamassa','Bombeamento','Valeblocos'],datasets:[{data:[38,22,18,10,7,5],backgroundColor:val.slice(0,6)}]},options:{plugins:{legend:{position:'right'}},scales:{r:{ticks:{display:false}}}}});
+ },40);
+ return `<span class="dashtag">VISUALIZAÇÃO · Waterfall de margem + mix</span>
+  <p class="lead">Da receita ao resultado em <b>cascata (waterfall)</b>, com a margem e o mix de receita por produto. Mostra como insumos (cimento, agregado, energia) e frete formam o custo — e qual produto puxa o resultado do grupo.</p>
+  <div class="grid g4" style="margin-bottom:18px">
+   ${kpi('Margem bruta','33,8%','▲ 0,7 p.p.','up')}
+   ${kpi('Custo do m³ concreto','R$ 312','▼ energia/frete','up')}
+   ${kpi('Produto + rentável','Minério','margem 44%','flat')}
+   ${kpi('Produto a melhorar','Argamassa','margem 24%','down')}
+  </div>
+  <div class="grid g2">
+   <div class="card"><h3>Da receita ao resultado</h3><div class="sub">composição do custo (índice)</div><div class="chartbox"><canvas id="d4w"></canvas></div></div>
+   <div class="card"><h3>Mix de receita por produto</h3><div class="sub">participação % · gráfico polar</div><div class="chartbox"><canvas id="d4mix"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Rentabilidade por produto</h3><div class="sub">receita, margem e tendência</div>
+    <table><thead><tr><th>Produto</th><th>Receita (mês)</th><th>Margem</th><th>Mix</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Concreto usinado</td><td>R$ 9,1 mi</td><td>31%</td><td>38%</td><td><span class="badge b-ok">Estável</span></td></tr>
+      <tr><td>Pedra e Brita / Areia</td><td>R$ 5,3 mi</td><td>36%</td><td>22%</td><td><span class="badge b-ok">Crescendo</span></td></tr>
+      <tr><td>Minério de ferro</td><td>R$ 4,3 mi</td><td>44%</td><td>18%</td><td><span class="badge b-ok">Destaque</span></td></tr>
+      <tr><td>Argamassa (Valemassa)</td><td>R$ 2,4 mi</td><td>24%</td><td>10%</td><td><span class="badge b-warn">Melhorar</span></td></tr>
+      <tr><td>Bombeamento</td><td>R$ 1,7 mi</td><td>40%</td><td>7%</td><td><span class="badge b-ok">Boa margem</span></td></tr>
+      <tr><td>Valeblocos</td><td>R$ 1,2 mi</td><td>27%</td><td>5%</td><td><span class="badge b-warn">Atenção</span></td></tr>
+    </tbody></table>
+  </div>`;
+}
+
+/* ================= DASH 5 — EXECUTIVO CONSOLIDADO ================= */
+function dash5(){
+ const ring=(v,color,nm,suf,dl,dcls)=>`<div class="ring"><div class="circ" style="background:conic-gradient(${color} ${v*3.6}deg,#e3ece6 0)"><b>${v}${suf}</b></div><div class="nm">${nm}</div><div class="dl ${dcls}">${dl}</div></div>`;
+ const sb=(arr)=>`<div class="spark">${arr.map(v=>`<i style="height:${v}%"></i>`).join('')}</div>`;
+ setTimeout(()=>{
+  C('d5rev',{type:'line',data:{labels:MES.slice(0,6),datasets:[{label:'Receita consolidada (R$ mi)',data:[20.8,21.6,22.4,22.9,23.6,24.0],borderColor:'#0a3318',backgroundColor:'rgba(21,122,62,.14)',fill:true,tension:.4,borderWidth:3,pointRadius:0}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}}}}});
+  C('d5b',{type:'bar',data:{labels:['Concreto','Brita','Minério','Argamassa','Bomb.','Blocos'],datasets:[{label:'Resultado (R$ mi)',data:[2.8,1.9,1.9,0.6,0.7,0.3],backgroundColor:'#1c9a4f',borderRadius:5}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false}}}}});
+ },40);
+ return `<span class="dashtag">VISUALIZAÇÃO · Scorecard executivo consolidado</span>
+  <p class="lead">Visão de holding: os indicadores que sustentam o grupo — atingimento de produção, OEE das usinas, margem e conformidade de qualidade — em anéis, com a receita consolidada e o resultado por produto. Leitura em 10 segundos.</p>
+  <div class="card"><h3>Indicadores estratégicos</h3><div class="sub">desempenho vs. meta</div>
+    <div class="rings">
+      ${ring(97,'#41cc78','Produção','%','▲ no alvo','up')}
+      ${ring(84,'#157a3e','OEE usinas','%','▲ 3 p.p.','up')}
+      ${ring(34,'#1c9a4f','Margem','%','▲ 0,7 p.p.','up')}
+      ${ring(99,'#0e4a23','Conform. fck','%','PBQP-H','up')}
+    </div>
+  </div>
+  <div class="grid g4" style="margin:18px 0">
+   ${kpi('Receita consolidada','R$ 24,0 mi','▲ 12% YoY','up')}
+   ${kpi('Resultado','R$ 8,2 mi','margem 34%','up')}
+   ${kpi('Obras atendidas','312','▲ no leste de MG','up')}
+   ${kpi('Conformidade fck','98,6%','dentro da norma','up')}
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Receita consolidada</h3><div class="sub">evolução semestral</div><div class="chartbox sm"><canvas id="d5rev"></canvas></div></div>
+    <div class="card"><h3>Resultado por produto</h3><div class="sub">R$ milhões</div><div class="chartbox sm"><canvas id="d5b"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Scorecard por área</h3><div class="sub">desempenho e mini-tendência (6 meses)</div>
+   <table class="scoretab"><thead><tr><th>Área</th><th>Indicador</th><th>Atual</th><th>Meta</th><th>Tendência</th><th>Status</th></tr></thead><tbody>
+     <tr><td>Produção</td><td>Atingim. meta</td><td>97%</td><td>100%</td><td>${sb([80,84,88,90,94,97])}</td><td><span class="trend-up">▲ perto</span></td></tr>
+     <tr><td>Usinas</td><td>OEE</td><td>84%</td><td>85%</td><td>${sb([72,74,78,80,82,84])}</td><td><span class="trend-up">▲ perto</span></td></tr>
+     <tr><td>Logística</td><td>Entregas no prazo</td><td>91%</td><td>95%</td><td>${sb([80,82,84,86,88,91])}</td><td><span class="trend-up">▲ melhora</span></td></tr>
+     <tr><td>Qualidade</td><td>Conformidade fck</td><td>98,6%</td><td>98%</td><td>${sb([88,90,92,94,96,98])}</td><td><span class="trend-up">▲ acima</span></td></tr>
+     <tr><td>Controladoria</td><td>Margem</td><td>33,8%</td><td>33%</td><td>${sb([72,74,76,80,82,86])}</td><td><span class="trend-up">▲ acima</span></td></tr>
+   </tbody></table>
+  </div>`;
+}
+
+/* ================= POWER PLATFORM ================= */
+function archDiagram(){
+ return `<div class="card"><h3>Arquitetura integrada — Microsoft Power Platform</h3><div class="sub">tudo no Dataverse e no Microsoft 365 que o grupo já usa</div>
+  <div class="flow">
+    <div class="step"><div class="si">📱</div><div class="sn">Power Apps</div><div class="sd">Pedidos & programação</div></div>
+    <div class="arrow">➜</div>
+    <div class="step" style="border-color:var(--green);box-shadow:0 0 0 2px var(--ring)"><div class="si">🗄️</div><div class="sn">Dataverse</div><div class="sd">Base única governada</div></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="si">⚡</div><div class="sn">Power Automate</div><div class="sd">Fechamento · produção · entregas</div></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="si">📊</div><div class="sn">Power BI</div><div class="sd">5 painéis</div></div>
+  </div>
+  <div class="flow" style="margin-top:14px">
+    <div class="step"><div class="si">🌐</div><div class="sn">Power Pages</div><div class="sd">Portal da obra</div></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="si">💬</div><div class="sn">Copilot Studio</div><div class="sd">Copiloto operacional</div></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="si">🟦</div><div class="sn">Microsoft 365</div><div class="sd">Teams · SharePoint · Outlook</div></div>
+    <div class="arrow">➜</div>
+    <div class="step"><div class="si">🔐</div><div class="sn">Entra ID</div><div class="sd">Segurança & governança</div></div>
+  </div>
+  <div class="archlegend"><span><span class="dot" style="background:var(--green)"></span>Base de dados</span><span><span class="dot" style="background:var(--blue-500)"></span>Aplicação & automação</span><span><span class="dot" style="background:var(--blue-300)"></span>Experiência</span><span>Fontes: ERP · sistema da usina/dosagem · balança/romaneio · telemetria de frota · laboratório</span></div>
+ </div>`;
+}
+function pp1(){
+ return `<p class="lead">App canvas no <b>Power Apps</b> sobre o Dataverse para o <b>vendedor/obra registrar pedidos de concreto, brita e argamassa e programar a concretagem</b> — inclusive offline na obra. Validação de traço, volume, janela e crédito na origem, sem planilha.</p>
+  <div class="grid g2">
+   <div class="card"><h3>Tela do app (Power Apps)</h3><div class="sub">pedido & programação · publicado no Teams e mobile</div>
+     <div style="background:#f5faf6;border:1px solid var(--line);border-radius:14px;padding:14px">
+       <div class="row" style="margin-bottom:10px"><b style="font-size:13px">🧾 Novo pedido</b><span class="badge b-warn">Rascunho</span></div>
+       <div class="mini"><div class="row"><div class="mt">Obra / Cliente</div><span class="ms">Res. Aurora · Horizonte</span></div></div>
+       <div class="mini"><div class="row"><div class="mt">Produto / Traço</div><span class="ms">Concreto FCK 30 · slump 100</span></div></div>
+       <div class="mini"><div class="row"><div class="mt">Volume / Janela</div><span class="ms">24 m³ · hoje 14:00 · c/ bomba</span></div></div>
+       <div class="btn acc full" style="margin-top:8px">Enviar pedido → Dataverse</div>
+     </div>
+   </div>
+   <div class="card stack"><h3>Por que Power Apps</h3>
+     <div class="feat"><div class="fi">💳</div><div><b>Custo baixo</b><br><span class="note">Aproveita o licenciamento Microsoft 365 já existente.</span></div></div>
+     <div class="feat"><div class="fi">📴</div><div><b>Offline nativo</b><br><span class="note">Vendedor registra na obra sem sinal e sincroniza depois.</span></div></div>
+     <div class="feat"><div class="fi">✔️</div><div><b>Validação na origem</b><div class="note">Traço, volume, janela de concretagem e crédito conferidos no ato.</div></div></div>
+     <div class="feat"><div class="fi">🧩</div><div><b>Conectores prontos</b><br><span class="note">ERP, sistema da usina, SharePoint e +900 conectores.</span></div></div>
+   </div>
+  </div>
+  <div style="margin-top:18px">${archDiagram()}</div>`;
+}
+function pp2(){
+ return `<p class="lead">Fluxo no <b>Power Automate</b> que <b>consolida o fechamento do grupo</b> (mineração + materiais de construção): coleta dos sistemas, conciliações, rateios e consolidação orçado × realizado — com aprovação e publicação. Menos dias de fechamento e um número único confiável.</p>
+  <div class="card"><h3>Fluxo: fechamento consolidado multiempresa</h3><div class="sub">entre as unidades e produtos do grupo</div>
+   <div class="flow">
+     <div class="step"><div class="si">🔄</div><div class="sn">Coleta</div><div class="sd">ERP · usina · balança</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🧮</div><div class="sn">Concilia</div><div class="sd">Intercompany & bancos</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">📐</div><div class="sn">Rateios</div><div class="sd">Custos compartilhados</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🖊️</div><div class="sn">Aprovação</div><div class="sd">Controladoria (Teams)</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">📊</div><div class="sn">Publica</div><div class="sd">DRE consolidado no BI</div></div>
+   </div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Aprovação no Teams</h3><div class="sub">card adaptativo</div>
+      <div style="background:#f5faf6;border:1px solid var(--line);border-radius:14px;padding:14px">
+        <b style="font-size:13px">📊 Fechamento consolidado de Mai pronto</b>
+        <div class="note" style="margin:8px 0">Receita R$ 24,0 mi · resultado R$ 8,2 mi · unidades conciliadas · 0 pendências</div>
+        <div class="row"><span class="btn acc" style="flex:1;margin-right:6px">Aprovar e publicar</span><span class="btn" style="flex:1;background:linear-gradient(135deg,#ef4d57,#cf2436)">Revisar</span></div>
+      </div>
+    </div>
+    <div class="card stack"><h3>Ganhos</h3>
+      <div class="feat"><div class="fi">⏱️</div><div><b>De D+6 para D+2</b> no fechamento do grupo.</div></div>
+      <div class="feat"><div class="fi">🧩</div><div><b>Consolidação automática</b> das unidades e produtos.</div></div>
+      <div class="feat"><div class="fi">🔎</div><div><b>Trilha de auditoria</b> ponta a ponta.</div></div>
+    </div>
+  </div>`;
+}
+function pp3(){
+ return `<p class="lead">Robôs no <b>Power Automate</b> que vigiam a operação e <b>alertam sobre meta de produção, estoque de insumos e manutenção</b> — antes de virar parada de britador ou falta de cimento na usina. Menos parada não planejada e menos falta de produto.</p>
+  <div class="card"><h3>Fluxo: alertas de produção & estoque</h3><div class="sub">monitoramento diário · 06:00</div>
+   <div class="flow">
+     <div class="step"><div class="si">⏰</div><div class="sn">Agendado</div><div class="sd">Roda todo dia</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🔍</div><div class="sn">Avalia</div><div class="sd">Meta · estoque · horímetro</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🧾</div><div class="sn">Tarefa</div><div class="sd">Compra/manutenção</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🔔</div><div class="sn">Notifica</div><div class="sd">Gestor (Teams)</div></div>
+   </div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Alerta gerado</h3><div class="sub">exemplo · 06:00</div>
+      <div class="callout" style="margin:0">🔔 <b>Atenção operacional</b><br>• Usina Ouro Branco: estoque de cimento p/ <b>1,5 dia</b> · sugerir compra<br>• Britador 02 (Santa Bárbara): horímetro atingiu <b>manutenção preventiva</b><br>• Meta de minério em Gov. Valadares 18% abaixo<br><span class="note">Tarefas atribuídas a: Suprimentos e Manutenção</span></div>
+    </div>
+    <div class="card stack"><h3>Impacto</h3>
+      <div class="feat"><div class="fi">🛠️</div><div><b>Menos parada</b> não planejada de equipamento.</div></div>
+      <div class="feat"><div class="fi">📦</div><div><b>Sem falta de cimento/insumo</b> na usina.</div></div>
+      <div class="feat"><div class="fi">🎯</div><div><b>Ação na hora certa</b>, antes do impacto na obra.</div></div>
+    </div>
+  </div>`;
+}
+function pp4(){
+ return `<p class="lead">Fluxo no <b>Power Automate</b> para <b>acompanhar entregas e bombeamento</b>: status da betoneira, marcos (carregamento, saída, descarga, retorno), alerta de janela de pega e atualização automática do painel e do portal da obra. Menos betoneira parada e menos concreto devolvido.</p>
+  <div class="card"><h3>Fluxo: acompanhamento de entregas & bombeamento</h3><div class="sub">do carregamento ao retorno da betoneira</div>
+   <div class="flow">
+     <div class="step"><div class="si">🏭</div><div class="sn">Carregado</div><div class="sd">Usina · romaneio</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🛻</div><div class="sn">Em rota</div><div class="sd">Telemetria · ETA</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">⏳</div><div class="sn">Janela de pega</div><div class="sd">Alerta se atrasar</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">🧱</div><div class="sn">Descarga/Bomba</div><div class="sd">Confirma na obra</div></div>
+     <div class="arrow">➜</div>
+     <div class="step"><div class="si">📊</div><div class="sn">Painel/Portal</div><div class="sd">Atualiza cliente</div></div>
+   </div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Alerta gerado</h3><div class="sub">exemplo</div>
+      <div class="callout" style="margin:0">🛻 <b>Betoneira BT-07 (Res. Aurora)</b><br>Status: <b>Em rota</b> · ETA: 18 min · FCK 30 · com bomba<br>⚠️ Trânsito acima do previsto — risco de <b>janela de pega</b> do concreto<br><span class="note">Programação e obra notificadas · bomba a postos.</span></div>
+    </div>
+    <div class="card stack"><h3>Impacto</h3>
+      <div class="feat"><div class="fi">⏳</div><div><b>Protege a pega</b> do concreto com alerta de janela.</div></div>
+      <div class="feat"><div class="fi">♻️</div><div><b>Menos concreto devolvido</b> e betoneira parada.</div></div>
+      <div class="feat"><div class="fi">🔗</div><div><b>Integrado</b> ao painel de logística e ao portal da obra.</div></div>
+    </div>
+  </div>`;
+}
+function pp5(){
+ return `<p class="lead">Agente no <b>Copilot Studio</b> (no Teams) que responde sobre produção, entregas, qualidade e margem — consultando os dados do grupo em linguagem natural, com governança por unidade e por permissão do usuário.</p>
+  <div class="grid g2">
+   <div class="card"><h3>Copiloto Operacional & Comercial</h3><div class="sub">plugado no Dataverse + Power BI</div>
+     <div style="background:#f5faf6;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px">
+       <div style="text-align:right;margin-bottom:10px"><span style="display:inline-block;background:linear-gradient(135deg,var(--navy-600),var(--blue-500));color:#fff;padding:9px 13px;border-radius:14px 14px 3px 14px;max-width:82%">Quanto de concreto já entregamos hoje?</span></div>
+       <div style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:14px 14px 14px 3px;max-width:86%">Já foram <b>540 m³</b> de 840 programados (64%). Há <b>9 betoneiras em rota</b>, sendo 3 com bomba. A obra Aurora está com risco de janela de pega. Quer que eu avise a programação?</span></div>
+       <div style="text-align:right;margin-bottom:10px"><span style="display:inline-block;background:linear-gradient(135deg,var(--navy-600),var(--blue-500));color:#fff;padding:9px 13px;border-radius:14px 14px 3px 14px">Qual usina está abaixo da meta?</span></div>
+       <div><span style="display:inline-block;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:14px 14px 14px 3px;max-width:86%">A usina de <b>Ouro Branco</b> (concreto, 89% da meta) e a unidade de <b>Gov. Valadares</b> (minério, 82%). <span class="note">[fonte: painel Produção & Rendimento]</span></span></div>
+     </div>
+   </div>
+   <div class="card stack"><h3>Capacidades</h3>
+     <div class="feat"><div class="fi">📊</div><div><b>Pergunta em linguagem natural</b> sobre produção, entregas e margem.</div></div>
+     <div class="feat"><div class="fi">⚙️</div><div><b>Ações</b>: avisa a programação e dispara fluxos do Power Automate.</div></div>
+     <div class="feat"><div class="fi">🔐</div><div><b>Governança</b>: responde conforme a unidade e a permissão do usuário.</div></div>
+     <div class="feat"><div class="fi">🟦</div><div><b>Onde a equipe já está</b>: dentro do Teams.</div></div>
+   </div>
+  </div>
+  <div style="margin-top:18px">${archDiagram()}</div>`;
+}
+
+/* ================= HOME ================= */
+function home(){
+ return `<div class="hero">
+   <div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:16px">
+     <span style="display:inline-flex;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:var(--shadow)"><svg width="200" height="51" viewBox="0 0 252 64" xmlns="http://www.w3.org/2000/svg"><path d="M14 6 H36 a16 16 0 0 1 0 32 H24 V58 H14 Z" fill="#0f7a3e"/><path d="M24 14 H35 a8 8 0 0 1 0 16 H24 Z" fill="#ffffff"/><path d="M14 58 L14 46 L6 60 Z" fill="#0f7a3e"/><text x="64" y="34" font-family="Manrope,Arial" font-weight="800" font-size="22" fill="#16201a">Valemassa</text><text x="65" y="50" font-family="Inter,Arial" font-weight="600" font-size="11" fill="#157a3e" letter-spacing="1">Grupo Pedreira Um Valemix · 1996</text></svg></span>
+     <span style="font-size:12px;font-weight:600;color:#bfd9c9;letter-spacing:.05em">PRODUÇÃO · LOGÍSTICA · QUALIDADE · MARGEM · BI &amp; AUTOMAÇÃO</span>
+   </div>
+   <h1>Portfólio de Provas de Conceito — Grupo Valemix / Valemassa</h1>
+   <p>Sejam muito bem-vindos. Preparamos um conjunto de <b style="color:#fff">15 provas de conceito</b> sob medida para o grupo, organizadas em três frentes que conversam entre si numa única plataforma sobre o Microsoft 365: aplicativos, dashboards em Power BI e automações em Power Platform. Vamos navegar por cada uma para mostrar, na prática, como dar visão única da pedreira à obra — destravando produção e rendimento, logística e bombeamento, programação de concretagem, qualidade (fck) e margem — saindo da planilha e com governança. Os números são ilustrativos, apenas para dar vida às demonstrações.</p>
+   <div class="chips"><span>📱 5 Aplicativos</span><span>📊 5 Dashboards</span><span>⚡ 5 Power Platform</span><span>🗄️ Base única: Dataverse</span></div>
+ </div>
+  <div class="grid g3">
+   <div class="card"><h3>📱 5 Aplicativos</h3><div class="sub">experiências mobile/portal</div><div class="note">Cockpit da diretoria (com mapa de MG), portal da obra, programação de concretagem, capacitação gamificada e qualidade (fck) com IA.</div></div>
+   <div class="card"><h3>📊 5 Dashboards (Power BI)</h3><div class="sub">cada um com uma visualização diferente</div><div class="note">Produção & rendimento, logística & entregas, programação do dia, custo & margem por produto e o executivo consolidado.</div></div>
+   <div class="card"><h3>⚡ 5 Power Platform</h3><div class="sub">automação com governança</div><div class="note">Pedidos em campo, fechamento consolidado, alertas de produção, entregas & bombeamento e o copiloto operacional.</div></div>
+  </div>
+  <div class="grid g4" style="margin-top:22px">
+   ${kpi('Empresas do grupo','2+','Valemix + Valemassa','flat')}
+   ${kpi('POCs','15','navegáveis','flat')}
+   ${kpi('Base','Microsoft 365','que o grupo já usa','flat')}
+   ${kpi('Dados','Dataverse','fonte única governada','flat')}
+  </div>
+  <div style="margin-top:24px">${archDiagram()}</div>`;
+}
+
+/* ================= router ================= */
+const VIEWS={app1,app2,app3,app4,app5,dash1,dash2,dash3,dash4,dash5,pp1,pp2,pp3,pp4,pp5};
+function go(id){
+  destroyCharts();
+  const m=meta(id);
+  document.getElementById('crumb').textContent=m?m.crumb:'Início';
+  document.getElementById('title').textContent=m?(m.ico+' '+m.name):'Portfólio de POCs — Grupo Valemix / Valemassa';
+  document.getElementById('pocflag').textContent=m?'Prova de conceito':'15 provas de conceito';
+  const v=document.getElementById('view');
+  v.style.animation='none';void v.offsetWidth;v.style.animation='';
+  v.innerHTML=(VIEWS[id]||home)();
+  setActive(id);window.scrollTo(0,0);
+}
+buildNav();
+document.getElementById('view').innerHTML=home();
+</script>
+</body>
+</html>
